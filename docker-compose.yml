@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: NONE
+# SPDX-License-Identifier: MIT-0
+---
+services:
+  app:
+    image: hello-world:${APP_VERSION:?Error APP_VERSION cannot be empty}
+    env_file:
+      - .env-test
