@@ -13,7 +13,7 @@ help usage:
 
 .PHONY: all
 all: $(TAGS) ## Start all containers
-	$(COMPOSE) up -d
+	$(COMPOSE) --env-file .env-test up -d
 
 .PHONY: debug
 debug: ## Debug most recent container
@@ -21,8 +21,8 @@ debug: ## Debug most recent container
 
 .PHONY: clean
 clean: ## Stop all containers
-	$(COMPOSE) down --remove-orphans
+	$(COMPOSE) --env-file .env-test down --remove-orphans
 
 .PHONY: distclean
 distclean: ## Stop all containers and remove volumes
-	$(COMPOSE) down --remove-orphans --volumes
+	$(COMPOSE) --env-file .env-test down --remove-orphans --volumes
